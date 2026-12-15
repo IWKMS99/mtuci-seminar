@@ -73,6 +73,7 @@ def page(rows, query, scope):
     return 200,dict(items=rows[:limit],next_cursor=cursor)
 
 
+# FR-1..FR-7 in docs/01-requirements.md. US-6 is the message POST.
 def dispatch(method,path,query,headers,body):
     if method=='GET' and path in ('/health/live','/health/ready'):
         return 200,{'status':'ok'}
