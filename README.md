@@ -26,3 +26,14 @@
 
 [Паспорт](docs/00-project.md) · [Вопросы для обсуждения](docs/issues.md)
 Проверки из корня — python3 -m compileall -q src tests и python3 -m unittest discover -s tests -v. В evidence сохранены локальные прогоны до и после исправления ошибочного ожидания 200 вместо 201.
+
+## Запуск
+Для контейнеров нужен Docker с Compose v2. Из корня выполнить
+```
+docker compose config --quiet
+docker compose run --build --rm -T tests
+docker compose up --build app
+```
+Ожидается код тестов 0. Проверить http://127.0.0.1:8080/health/ready и выполнить во втором терминале python3 demo.py. После демонстрации docker compose down. Контейнерный запуск не проверялся.
+
+[Требования](docs/01-requirements.md) · [Контракт](docs/interface-contract.md) · [Анализ изменения](docs/02-validation.md) · [Компоненты](docs/03-architecture.md) · [Проверки](docs/04-testing.md) · [Демонстрация](docs/05-deployment.md)

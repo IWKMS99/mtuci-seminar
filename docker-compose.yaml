@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+  tests:
+    build: .
+    profiles: ["test"]
+    command: ["python","-m","unittest","discover","-s","tests","-v"]
