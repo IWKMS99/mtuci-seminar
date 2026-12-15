@@ -1,0 +1,10 @@
+digraph G {
+rankdir=LR
+node [shape=box,style=filled,fillcolor="#d7f1ef",fontname="Droid Sans"]
+"HTTP" -> "Handler.handle_api" -> "dispatch под RLock"
+"dispatch под RLock" -> "users и chats"
+"dispatch под RLock" -> "messages" -> "page"
+"dispatch под RLock" -> "CR-1 проверка ключа" [style=dashed]
+"CR-1 проверка ключа" -> "CR-1 индекс повторов" [style=dashed]
+"CR-1 проверка ключа" -> "messages" [style=dashed]
+}
