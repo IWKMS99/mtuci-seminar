@@ -42,7 +42,7 @@ class Seminar(unittest.TestCase):
         self.path = self.chat+'/messages'
 
     def test_T6_publish(self):
-        msg = self.call(self.path, 200, {'text':'Срок?'})
+        msg = self.call(self.path, 201, {'text':'Срок?'})
         self.assertEqual(msg['text'], 'Срок?')
         self.assertEqual(msg['sender_id'], self.a)
         self.assertEqual(msg['chat_id'], self.room['id'])

@@ -1,0 +1,39 @@
+67d0820231df9e9f062cc408a0ff89aed50fafed
+test_T6_blank (test_api.Seminar.test_T6_blank) ... 5753729093a74f7bb5b891f30b456034 POST 201
+b2fb8fe9d5944ad6ad306b8267b3a08c POST 201
+c3d2150ae03c4ded8e1cdae5f6760cee POST 201
+20399836b47a44c19504dca83380700e POST 201
+352b6add246d46b3abd0b3cf47d3ee3b POST 400
+67554e576d6d4a718dfa1d6e5537d3c9 GET 200
+ok
+test_T6_publish (test_api.Seminar.test_T6_publish) ... eb6ee14a94f84c3b93eba36c0ee09b77 POST 201
+151c68dbea4f4d7ab70ae0f28c63be00 POST 201
+52acc4e0d2fc45758e7495a3c608a15a POST 201
+5b8d0315fb7c4a2b8e3a71929288b522 POST 201
+d757859fc7c2429c81fbdea1dbe04e11 POST 201
+FAIL
+test_repeat (test_api.Seminar.test_repeat) ... 345eaa11683145d7b6dbe3d09a3d507c POST 201
+7ecedc9ab0f746049733faaa4dff7afe POST 201
+9dc56814d0ed42adbbb371101a181ba3 POST 201
+b194ccc6c4e9462d83fc6c09845ff526 POST 201
+825d1fc66d9a44fea84d4d2836427fd7 POST 201
+f457d194c56b4a4cbb237aaa2d0a1518 POST 201
+a69e239009464ad8803de310278e7901 GET 200
+ok
+
+======================================================================
+FAIL: test_T6_publish (test_api.Seminar.test_T6_publish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 45, in test_T6_publish
+    msg = self.call(self.path, 200, {'text':'Срок?'})
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_api.py", line 25, in call
+    self.assertEqual(r.status, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 != 200
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.627s
+
+FAILED (failures=1)

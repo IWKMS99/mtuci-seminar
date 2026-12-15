@@ -1,0 +1,27 @@
+test_T6_blank (test_api.Seminar.test_T6_blank) ... 06d778fd38264a35b88b3235b4e1dd81 POST 201
+d2f698c58995489399d7420fc3ef925b POST 201
+908ea38d878d459da3965b9691f5cb3e POST 201
+a0b1bfb2c15148db85e64850ae43d222 POST 201
+c8e85d8bc44f4243bae3952e47cfac0c POST 400
+6760ba3a18a343b8a5eb51077a13342d GET 200
+ok
+test_T6_publish (test_api.Seminar.test_T6_publish) ... 593aaf24d9fc4cf7b8483190200ff9dc POST 201
+7bd35a55950c4e9db8e8a60e3af6537e POST 201
+2fd8520ff8b54492805d0f7cdb67ea36 POST 201
+a18d3e878b9446dab23e4f433ebd3124 POST 201
+78c1b34b8c0f41fa83c678cf5114d762 POST 201
+d7b359d19e45457eb6e4e033843e3793 GET 200
+ok
+test_repeat (test_api.Seminar.test_repeat) ... e557ea8e46ac4795a4f600aa70d30788 POST 201
+a7fdc3e7c5044e06b4b020bcfad697ce POST 201
+710ef0fac5b548b2b0351be4c7c61c87 POST 201
+fdd53f3d728749ae9dc976efe6aeb70a POST 201
+e5122f5a76fb428a9b0a220faa5366a8 POST 201
+5b07c6f30f334935b58125b383137464 POST 201
+6ac9b7a5c87141e2981f45913ed950dd GET 200
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.542s
+
+OK
