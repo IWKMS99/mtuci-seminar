@@ -58,3 +58,45 @@ class Seminar(unittest.TestCase):
         ids = [self.call(self.path,201,{'text':'Hi'})['id'] for _ in range(2)]
         self.assertNotEqual(*ids)
         self.assertEqual(len(self.call(self.path,200)['items']),2)
+
+    def test_T1_register(self):
+        self.assertEqual(uuid.UUID(self.a).version,4)
+        self.call('users',409,dict(username='alice',display_name='X'))
+        self.assertEqual(self.call('users/me',200)['display_name'],'Алиса')
+
+    def test_T2_profile(self):
+        self.assertEqual(self.call('users/me',200)['username'],'alice')
+        self.call('users/me',401,uid=str(uuid.uuid4()))
+
+    def test_T3_create(self):
+        self.assertEqual(self.room['member_ids'],[self.a,self.b])
+        self.call('chats',400,dict(title='X',member_ids=[self.b]))
+        self.assertEqual(self.call('chats',200)['items'],[self.room])
+
+    def test_T4_list(self):
+        self.assertEqual(self.call('chats?limit=1',200)['items'],[self.room])
+        self.assertEqual(self.call('chats',200,uid=self.x)['items'],[])
+        self.call('chats?limit=0',400)
+        self.call('chats?limit=101',400)
+        self.call('chats?limit=100',200)
+
+    def test_T5_members(self):
+        self.assertEqual(self.call(self.chat,200,uid=self.b),self.room)
+        self.call(self.chat,404,uid=self.x)
+        self.call('chats/'+str(uuid.uuid4()),404)
+
+    def test_T6_limits(self):
+        self.call(self.path,404,{'text':'Hi'},self.x)
+        self.call(self.path,400,{'text':'A'*4001})
+        self.call(self.path,413,{'text':'A'*131073})
+        self.assertEqual(self.call(self.path,200)['items'],[])
+        self.call(self.path,201,{'text':'A'*4000})
+
+    def test_T7_history(self):
+        for word in ['Один','Два']:
+            self.call(self.path,201,dict(text=word))
+        page = self.call(self.path+'?limit=1',200)
+        second = self.call(self.path+'?cursor='+page['next_cursor'],200)
+        self.assertEqual([m['text'] for m in page['items']+second['items']],['Один','Два'])
+        self.assertIsNone(second['next_cursor'])
+        self.call(self.path,404,uid=self.x)
